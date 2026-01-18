@@ -5,9 +5,6 @@ import Card from './components/Card'
 import useStatus from "./hooks/Status";
 import Timer from "./components/Timer";
 
-const cardsSymbols = ['🍎', '🍌', '🍇', '🍓', '🍉', '🍒', '🥝', '🍑'];
-let cards = [];
-
 function shuffle(array) {
     for (let i = array.length - 1; i > 0; i--) {
         const j = Math.floor(Math.random() * (i + 1));
@@ -17,6 +14,9 @@ function shuffle(array) {
 }
 
 function App() {
+  const cardsSymbols = ['🍎', '🍌', '🍇', '🍓', '🍉', '🍒', '🥝', '🍑'];
+  const [cards, setCards] = React.useState([]);
+
   const {
     started, setStarted, 
     paused, setPaused, 
@@ -31,7 +31,7 @@ function App() {
   function startGame() {
     resetStatus();
     setStarted(true);
-    cards = shuffle([...cardsSymbols, ...cardsSymbols]);
+    setCards(shuffle([...cardsSymbols, ...cardsSymbols]));
   }
 
   function resetGame() {
@@ -41,6 +41,32 @@ function App() {
   function pauseGame() {
     if (!started) return;
     !paused ? setPaused(true) : setPaused(false);
+  }
+
+  function flipCard(cardIndex) {
+    let symbol = cards[cardIndex];
+    if (!started || paused) return;
+    if (!firstCard) {
+      setFirstCard({index: cardIndex, symbol: symbol});
+    }
+    else if (!secondCard && firstCard.index !== cardIndex) {
+      setSecondCard({index: cardIndex, symbol: symbol});
+      setMoves(move => move + 1);
+
+      if (firstCard.symbol === symbol) {
+        setPairs(match => [
+          ...match, firstCard.index, cardIndex
+        ]);
+        setFirstCard(null);
+        setSecondCard(null);
+      }
+    else {
+      setTimeout(() => {
+        setFirstCard(null);
+        setSecondCard(null);
+      }, 1000);
+    }
+    }
   }
 
   useEffect(() => {
@@ -64,11 +90,21 @@ function App() {
       />
       <div id="info">
         <Timer seconds={seconds} />
-        <div id="pairs">Ходы: {pairs}</div>
+        <div id="moves">Ходы: {moves}</div>
       </div>
       <div id="board">
         {cards.map((symbol, index) => {
-          return <Card key={index} symbol={symbol} />
+          const isFlipped = 
+            firstCard?.index === index ||
+            secondCard?.index === index ||
+            pairs.includes(index);
+          return (
+            <Card 
+              key={index} 
+              handleClickCard={() => flipCard(index)}
+              symbol={symbol}
+              flipped={isFlipped}
+            />)
         })}
       </div>
     </div>
