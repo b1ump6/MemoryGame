@@ -11,7 +11,7 @@ h1 {
     grid-template-columns: repeat(4, 80px);
     grid-gap: 10px;
     justify-content: center;
-    max-width: 360px;
+    max-width: 430px;
     margin-top: 0;
 }
 

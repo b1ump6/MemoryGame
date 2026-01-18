@@ -1,11 +1,13 @@
 import React from "react";
 
-function Control() {
+function Control({handleClickStart, handleClickReset, handleClickPause, paused}) {
     return (
         <div id="control">
-            <button id="start">Начать</button>
-            <button id="pause">Пауза</button>
-            <button id="end">Стоп</button>
+            <button onClick={handleClickStart}>Начать</button>
+            <button onClick={handleClickReset} >Сбросить</button>
+            <button onClick={handleClickPause}>
+                {paused ? 'Продолжить' : 'Пауза'}
+            </button>
         </div>
     )
 }
