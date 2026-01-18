@@ -1,5 +1,6 @@
 import React from "react";
-import Control from './components/Control'
+import './App.css';
+import Control from './components/Control';
 
 function App() {
   return (
