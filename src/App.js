@@ -1,8 +1,9 @@
-import React from "react";
+import React, {useEffect} from "react";
 import './App.css';
 import Control from './components/Control';
 import Card from './components/Card'
 import useStatus from "./hooks/Status";
+import Timer from "./components/Timer";
 
 const cardsSymbols = ['🍎', '🍌', '🍇', '🍓', '🍉', '🍒', '🥝', '🍑'];
 let cards = [];
@@ -39,16 +40,18 @@ function App() {
   
   function pauseGame() {
     if (!started) return;
-
-    if (!paused) {
-      //pause the timer
-      setPaused(true);
-    }
-    else {
-      //resume the timer
-      setPaused(false);
-    }
+    !paused ? setPaused(true) : setPaused(false);
   }
+
+  useEffect(() => {
+    let timer;
+    if (started && !paused) {
+      timer = setInterval(() => {
+        setSeconds(sec => sec + 1);
+      }, 1000)
+    }
+    return () => clearInterval(timer);
+  }, [started, paused, setSeconds])
 
   return (
     <div>
@@ -60,8 +63,8 @@ function App() {
         paused={paused}
       />
       <div id="info">
-        <div>Время: <span id="timer">00:00</span></div>
-        <div>Ходы: <span id="pairs">0</span></div>
+        <Timer seconds={seconds} />
+        <div id="pairs">Ходы: {pairs}</div>
       </div>
       <div id="board">
         {cards.map((symbol, index) => {
