@@ -1,8 +1,20 @@
 import React from "react";
 import './App.css';
 import Control from './components/Control';
+import useStatus from "./hooks/Status";
 
 function App() {
+  const {
+    started, setStarted, 
+    paused, setPaused, 
+    seconds, setSeconds, 
+    moves, setMoves, 
+    pairs, setPairs,
+    firstCard, setFirstCard,
+    secondCard, setSecondCard,
+    resetStatus
+  } = useStatus();
+
   return (
     <div>
       <h1>Игра Memory</h1>
