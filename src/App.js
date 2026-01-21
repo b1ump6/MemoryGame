@@ -29,6 +29,7 @@ function App() {
   } = useStatus();
 
   function startGame() {
+    if (started) return;
     resetStatus();
     setStarted(true);
     setCards(shuffle([...cardsSymbols, ...cardsSymbols]));
@@ -45,7 +46,7 @@ function App() {
 
   function flipCard(cardIndex) {
     let symbol = cards[cardIndex];
-    if (!started || paused) return;
+    if (!started || paused || pairs.includes(cardIndex)) return;
     if (!firstCard) {
       setFirstCard({index: cardIndex, symbol: symbol});
     }
