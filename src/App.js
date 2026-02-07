@@ -1,9 +1,10 @@
-import React, {useEffect} from "react";
+import React, {useEffect, useState} from "react";
 import './App.css';
 import Control from './components/Control';
 import Card from './components/Card'
 import useStatus from "./hooks/Status";
 import Timer from "./components/Timer";
+import Modal from "./components/Modal";
 
 function shuffle(array) {
     for (let i = array.length - 1; i > 0; i--) {
@@ -25,8 +26,11 @@ function App() {
     pairs, setPairs,
     firstCard, setFirstCard,
     secondCard, setSecondCard,
+    finished, setFinished,
     resetStatus
   } = useStatus();
+
+  const [isModalOpen, setIsModalOpen] = useState(false);
 
   function startGame() {
     if (started) return;
@@ -40,7 +44,7 @@ function App() {
   }
   
   function pauseGame() {
-    if (!started) return;
+    if (!started || finished) return;
     !paused ? setPaused(true) : setPaused(false);
   }
 
@@ -70,6 +74,10 @@ function App() {
     }
   }
 
+  function closeModal() {
+    setIsModalOpen(false);
+  }
+
   useEffect(() => {
     let timer;
     if (started && !paused) {
@@ -79,6 +87,14 @@ function App() {
     }
     return () => clearInterval(timer);
   }, [started, paused, setSeconds])
+
+  useEffect(() => {
+    if (pairs.length === cardsSymbols.length * 2) {
+      setIsModalOpen(true);
+      setPaused(true);
+      setFinished(true);
+    }
+  }, [pairs, cardsSymbols.length, setIsModalOpen, setPaused, setFinished])
 
   return (
     <div>
@@ -108,6 +124,12 @@ function App() {
             />)
         })}
       </div>
+
+      {isModalOpen && 
+        <Modal 
+          handleCloseModal={closeModal}
+        />
+      }
     </div>
   );
 }

@@ -8,6 +8,7 @@ function useStatus() {
     const [pairs, setPairs] = useState([]);
     const [firstCard, setFirstCard] = useState(null);
     const [secondCard, setSecondCard] = useState(null);
+    const [finished, setFinished] = useState(false);
 
 
     function resetStatus() {
@@ -18,6 +19,7 @@ function useStatus() {
         setPairs([]);
         setFirstCard(null);
         setSecondCard(null);
+        setFinished(false);
     }
 
     return {
@@ -28,6 +30,7 @@ function useStatus() {
         pairs, setPairs,
         firstCard, setFirstCard,
         secondCard, setSecondCard,
+        finished, setFinished,
         resetStatus
     };
 }
